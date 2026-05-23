@@ -1,0 +1,95 @@
+version: 1
+source: ying-shi-ju-feng-jian-ying-course
+scope:
+  - talking_head
+  - travel_explainer
+  - talking_head_cleanup
+rules:
+  speech_cleanup:
+    deletion_targets:
+      - silent_gap
+      - repeated_false_start
+      - spoken_mistake
+      - no_value_stall
+    preserve_targets:
+      - emotional_pause
+      - semantic_breath
+      - natural_transition
+    heuristics:
+      - remove_silence_before_micro_edits
+      - prefer_semantic_editing_for_long_takes
+      - optimize_for_natural_flow_not_max_density
+  audio_join:
+    heuristics:
+      - preserve_minimum_breath_space
+      - apply_short_crossfade_on_hard_cuts
+      - use_room_tone_bed_when_available
+    risky_signals:
+      - lines_too_tight
+      - emotion_jump_after_cut
+      - lip_sync_or_rhythm_break
+  a_roll_b_roll:
+    a_roll_role:
+      - carries_primary_information
+      - anchors_narrative
+    b_roll_role:
+      - explain_spoken_content
+      - enrich_visuals
+      - hide_jump_cuts
+    b_roll_rules:
+      - cover_full_spoken_idea
+      - avoid_repeating_same_clip
+      - prefer_relevant_visual_support
+      - maintain_universal_broll_pool
+    travel_b_roll_types:
+      - destination_wide
+      - route_map
+      - transport_detail
+      - hotel_detail
+      - attraction_detail
+      - pricing_card
+      - itinerary_card
+      - audience_fit_card
+  cut_cover:
+    primary_strategies:
+      - cover_with_relevant_broll
+      - scale_a_roll_for_fake_second_camera
+    avoid:
+      - obvious_jump_cut
+      - repeated_cover_clip
+      - irrelevant_cover_visual
+  subtitles:
+    generation_order:
+      - process_main_voice_first
+      - avoid_first_pass_after_heavy_bgm
+    layout_rules:
+      - lower_center_default
+      - keep_platform_safe_margin
+      - enforce_readability_shadow_or_stroke
+    qc_rules:
+      - check_typos
+      - check_missing_words
+      - check_timing_too_short
+  audio_consistency:
+    heuristics:
+      - normalize_voice_levels_before_final_export
+      - verify_left_right_channel_balance
+      - apply_bgm_fade_out
+    supplemental_recording:
+      - prefer_patch_line_over_forced_micro_cuts
+      - keep_patch_tone_close_to_original
+  rhythm:
+    heuristics:
+      - clarity_over_beat_matching
+      - denser_visual_changes_for_information_heavy_sections
+      - longer_breathing_shots_for_emotional_sections
+priorities:
+  immediate:
+    - speech_cleanup
+    - audio_join
+    - cut_cover
+    - subtitles
+  later:
+    - travel_b_roll_types
+    - pricing_route_card_rules
+    - bgm_rhythm_coordination

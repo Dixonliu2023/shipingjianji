@@ -1,0 +1,78 @@
+version: 1
+source: ying-shi-ju-feng-jian-ying-course-lesson-4
+scope:
+  - montage
+  - travel_broll
+  - destination_showcase
+  - weak_talking_head
+rules:
+  music_first:
+    heuristics:
+      - choose_bgm_before_visual_arrangement_when_no_clear_voiceover
+      - mark_beats_before_clip_selection
+      - use_music_as_rhythm_spine
+    applies_to:
+      - no_voiceover_sequences
+      - mood_montage
+      - destination_showcase
+  asset_grouping:
+    heuristics:
+      - classify_by_shot_size
+      - classify_by_motion_type
+      - classify_by_emotional_tone
+      - classify_by_visual_function
+    groups:
+      - wide_environment
+      - medium_context
+      - close_detail
+      - action_shot
+      - transition_shot
+      - emotion_shot
+  shot_progression:
+    default_patterns:
+      - wide_to_medium_to_close
+      - environment_to_person_to_detail
+    goals:
+      - follow_human_observation_habit
+      - create_progressive_attention
+      - support_travel_storytelling
+  match_cut:
+    match_dimensions:
+      - shape
+      - motion_direction
+      - movement_trajectory
+      - visual_center
+    goals:
+      - smooth_scene_transition
+      - connect_products_and_locations
+      - reduce_spatial_jump
+  rhythm_variation:
+    heuristics:
+      - avoid_all_cuts_on_strong_beats
+      - use_more_regular_cuts_in_build_up
+      - allow_split_beats_or_early_cuts_in_peak_sections
+      - preserve_surprise_in_high_energy_sections
+  transitions:
+    defaults:
+      - use_simple_transitions
+      - apply_only_on_major_section_shift
+      - apply_on_emotional_or_spatial_change
+    avoid:
+      - transition_every_cut
+      - using_transition_to_hide_bad_structure
+  effects:
+    heuristics:
+      - effects_are_seasoning_not_main_course
+      - use_only_to_support_mood_or_focus
+      - keep_effect_usage_sparse
+      - prioritize_source_footage_and_edit_logic
+priorities:
+  immediate:
+    - music_first
+    - asset_grouping
+    - shot_progression
+    - rhythm_variation
+    - transitions
+  later:
+    - match_cut
+    - effects
